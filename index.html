@@ -411,7 +411,10 @@
     </div>
 
     <script>
-        const BASE_URL = `${window.location.protocol}//${window.location.hostname}:8001`;
+       const BASE_URL =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8001"
+    : "https://student-portal-backend-j5va.onrender.com";
 
         let accessToken = "";
         let userRole = "";
