@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acharya Student Activity Portal</title>
+    <link rel="icon" href="logo.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #eef2f7;
+            color: #222;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 10px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand img {
+            height: 50px;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .login-logo {
+            display: block;
+            margin: 0 auto 15px auto;
+            max-width: 220px;
+            width: 60%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .user-info {
+            font-size: 14px;
+        }
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #00284d;
+            color: white;
+            padding-top: 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .sidebar button:hover,
+        .sidebar button.active {
+            background: #004080;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #003366;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .btn {
+            background: #003366;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px 5px 5px 0;
+        }
+
+        .btn:hover {
+            background: #00284d;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .status {
+            min-height: 22px;
+            font-weight: bold;
+            color: #b30000;
+            word-break: break-word;
+        }
+
+        .success {
+            color: #007700;
+        }
+
+        .event-card {
+            border: 1px solid #ddd;
+            border-left: 5px solid #003366;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+            word-break: break-word;
+        }
+
+        .event-card strong {
+            color: #003366;
+        }
+
+        video {
+            width: 100%;
+            max-height: 380px;
+            border-radius: 10px;
+            background: black;
+            margin-top: 8px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row > * {
+            flex: 1;
+        }
+
+        .dashboard-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-box h3 {
+            margin: 0;
+            color: #003366;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #003366;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 8px 12px;
+            }
+
+            header h1 {
+                font-size: 15px;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .brand img {
+                height: 34px;
+                padding: 3px 6px;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding-top: 0;
+                display: none;
+            }
+
+            .sidebar.open {
+                display: block;
+            }
+
+            .main {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .row,
+            .dashboard-stats {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .dashboard-stats {
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            <img src="logo.png" alt="Acharya Institutes">
+            <h1>Student Activity Portal</h1>
+        </div>
+
+        <div class="user-info" id="user-info">Welcome</div>
+    </header>
+
+    <div class="layout">
+        <div class="sidebar" id="sidebar">
+            <button onclick="showDashboard()" id="menu-dashboard">Dashboard</button>
+            <button onclick="showEvents()" id="menu-events">Events</button>
+            <button onclick="showCheckIn()" id="menu-checkin">Check In</button>
+            <button onclick="showCheckOut()" id="menu-checkout">Check Out</button>
+            <button onclick="showAttendance()" id="menu-attendance">My Attendance</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <div class="main">
+            <!-- LOGIN -->
+            <section id="login-section">
+                <div class="card">
+                    <img src="logo.png" alt="Acharya Institutes" class="login-logo">
+                    <h2>Login</h2>
+
+                    <input type="email" id="login-email" placeholder="Email">
+                    <input type="password" id="login-password" placeholder="Password">
+
+                    <button class="btn" onclick="login()">Login</button>
+
+                    <p id="login-status" class="status"></p>
+                </div>
+            </section>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard-section" class="hidden">
+                <div class="dashboard-stats">
+                    <div class="stat-box">
+                        <h3 id="total-events">0</h3>
+                        <p>Active Events</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3 id="total-attendance">0</h3>
+                        <p>Attendance Records</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3 id="present-count">0</h3>
+                        <p>Present</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Welcome to Student Activity Portal</h2>
+
+                    <p>
+                        Use this portal to view events, enroll in activities,
+                        and mark attendance using face verification and
+                        location validation.
+                    </p>
+
+                    <button class="btn" onclick="showEvents()">View Events</button>
+                </div>
+            </section>
+
+            <!-- EVENTS -->
+            <section id="events-section" class="hidden">
+                <div class="card">
+                    <h2>Available Events</h2>
+
+                    <div id="events-list">Loading events...</div>
+
+                    <input type="number" id="event-id" placeholder="Enter event ID">
+
+                    <button class="btn" onclick="enroll()">Enroll</button>
+
+                    <p id="event-status" class="status"></p>
+                </div>
+            </section>
+
+            <!-- CHECK IN / CHECK OUT -->
+            <section id="attendance-action-section" class="hidden">
+                <div class="card">
+                    <h2 id="attendance-title">Check In</h2>
+
+                    <input type="number" id="attendance-event-id" placeholder="Event ID">
+
+                    <div class="row">
+                        <input type="text" id="latitude" placeholder="Latitude">
+                        <input type="text" id="longitude" placeholder="Longitude">
+                    </div>
+
+                    <button class="btn" onclick="useCurrentLocation()">Use Current Location</button>
+
+                    <video id="camera" autoplay playsinline muted></video>
+
+                    <button class="btn" onclick="startCamera()">Start Camera</button>
+                    <button class="btn" onclick="submitAttendance()">Submit</button>
+
+                    <p id="attendance-status" class="status"></p>
+                </div>
+            </section>
+
+            <!-- MY ATTENDANCE -->
+            <section id="my-attendance-section" class="hidden">
+                <div class="card">
+                    <h2>My Attendance</h2>
+
+                    <div id="attendance-list">Loading attendance...</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const BASE_URL = `${window.location.protocol}//${window.location.hostname}:8001`;
+
+        let accessToken = "";
+        let userRole = "";
+        let currentAction = "checkin";
+        let videoStream = null;
+
+        function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("open");
+        }
+
+        function escapeHtml(value) {
+            if (value === null || value === undefined) {
+                return "-";
+            }
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function showSection(sectionId) {
+            document.getElementById("sidebar").classList.remove("open");
+
+            if (sectionId !== "attendance-action-section") {
+                stopCamera();
+            }
+
+            [
+                "login-section",
+                "dashboard-section",
+                "events-section",
+                "attendance-action-section",
+                "my-attendance-section"
+            ].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+
+            document.getElementById(sectionId).classList.remove("hidden");
+        }
+
+        function setActiveMenu(menuId) {
+            [
+                "menu-dashboard",
+                "menu-events",
+                "menu-checkin",
+                "menu-checkout",
+                "menu-attendance"
+            ].forEach(id => {
+                document.getElementById(id).classList.remove("active");
+            });
+
+            document.getElementById(menuId).classList.add("active");
+        }
+
+        function setStatus(id, message, isSuccess = false) {
+            const element = document.getElementById(id);
+            element.textContent = message;
+            element.classList.toggle("success", isSuccess);
+        }
+
+        function requireLogin() {
+            if (!accessToken) {
+                showSection("login-section");
+                return false;
+            }
+            return true;
+        }
+
+        function showDashboard() {
+            if (!requireLogin()) return;
+            setActiveMenu("menu-dashboard");
+            showSection("dashboard-section");
+            loadDashboardData();
+        }
+
+        function showEvents() {
+            if (!requireLogin()) return;
+            setActiveMenu("menu-events");
+            showSection("events-section");
+            loadEvents();
+        }
+
+        function showCheckIn() {
+            if (!requireLogin()) return;
+            currentAction = "checkin";
+            document.getElementById("attendance-title").textContent = "Check In";
+            setActiveMenu("menu-checkin");
+            showSection("attendance-action-section");
+        }
+
+        function showCheckOut() {
+            if (!requireLogin()) return;
+            currentAction = "checkout";
+            document.getElementById("attendance-title").textContent = "Check Out";
+            setActiveMenu("menu-checkout");
+            showSection("attendance-action-section");
+        }
+
+        function showAttendance() {
+            if (!requireLogin()) return;
+            setActiveMenu("menu-attendance");
+            showSection("my-attendance-section");
+            loadAttendance();
+        }
+
+        async function login() {
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-password").value;
+
+            if (!email || !password) {
+                setStatus("login-status", "Enter email and password.");
+                return;
+            }
+
+            setStatus("login-status", "Logging in...");
+
+            const formData = new URLSearchParams();
+            formData.append("username", email);
+            formData.append("password", password);
+
+            try {
+                const response = await fetch(`${BASE_URL}/auth/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    setStatus("login-status", result.detail || "Login failed.");
+                    return;
+                }
+
+                accessToken = result.access_token;
+                userRole = result.role;
+
+                document.getElementById("user-info").textContent =
+                    `Welcome | Role: ${userRole}`;
+
+                setStatus("login-status", "Login successful.", true);
+
+                document.getElementById("login-email").value = "";
+                document.getElementById("login-password").value = "";
+
+                showDashboard();
+
+            } catch (error) {
+                setStatus(
+                    "login-status",
+                    "Cannot connect to backend. Check that it is running on port 8001."
+                );
+            }
+        }
+
+        async function loadDashboardData() {
+            const headers = { "Authorization": `Bearer ${accessToken}` };
+
+            try {
+                const eventsResponse = await fetch(`${BASE_URL}/events`, { headers });
+                const events = await eventsResponse.json();
+
+                document.getElementById("total-events").textContent =
+                    Array.isArray(events) ? events.length : 0;
+
+                const attendanceResponse = await fetch(`${BASE_URL}/attendance/my`, { headers });
+                const attendance = await attendanceResponse.json();
+                const records = Array.isArray(attendance) ? attendance : [];
+
+                document.getElementById("total-attendance").textContent = records.length;
+                document.getElementById("present-count").textContent =
+                    records.filter(record => record.status === "present").length;
+
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        async function loadEvents() {
+            const eventsList = document.getElementById("events-list");
+            eventsList.innerHTML = "Loading events...";
+
+            try {
+                const response = await fetch(`${BASE_URL}/events`, {
+                    headers: { "Authorization": `Bearer ${accessToken}` }
+                });
+
+                const events = await response.json();
+
+                if (!Array.isArray(events) || events.length === 0) {
+                    eventsList.innerHTML = "No events available.";
+                    return;
+                }
+
+                eventsList.innerHTML = "";
+
+                events.forEach(event => {
+                    const card = document.createElement("div");
+                    card.className = "event-card";
+
+                    card.innerHTML = `
+                        <strong>Event ID:</strong> ${escapeHtml(event.id)}<br>
+                        <strong>Title:</strong> ${escapeHtml(event.title)}<br>
+                        <strong>Description:</strong> ${escapeHtml(event.description)}<br>
+                        <strong>Category:</strong> ${escapeHtml(event.category)}<br>
+                        <strong>Start Time:</strong> ${escapeHtml(event.start_time)}<br>
+                        <strong>End Time:</strong> ${escapeHtml(event.end_time)}<br>
+                        <strong>Venue:</strong> ${escapeHtml(event.venue_name)}<br>
+                        <strong>Location:</strong> ${escapeHtml(event.latitude)}, ${escapeHtml(event.longitude)}<br>
+                        <strong>Allowed Radius:</strong> ${escapeHtml(event.allowed_radius_meters)} m
+                    `;
+
+                    eventsList.appendChild(card);
+                });
+
+            } catch (error) {
+                eventsList.innerHTML = "Could not load events.";
+            }
+        }
+
+        async function enroll() {
+            const eventId = document.getElementById("event-id").value.trim();
+
+            if (!eventId) {
+                setStatus("event-status", "Enter event ID.");
+                return;
+            }
+
+            setStatus("event-status", "Enrolling...");
+
+            try {
+                const response = await fetch(`${BASE_URL}/events/${eventId}/enroll`, {
+                    method: "POST",
+                    headers: { "Authorization": `Bearer ${accessToken}` }
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    setStatus("event-status", result.detail || "Enrollment failed.");
+                    return;
+                }
+
+                setStatus("event-status", result.message || "Enrolled successfully.", true);
+
+            } catch (error) {
+                setStatus("event-status", "Cannot connect to backend.");
+            }
+        }
+
+        async function startCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                setStatus(
+                    "attendance-status",
+                    "Camera needs HTTPS or localhost. Open the site over HTTPS."
+                );
+                return;
+            }
+
+            try {
+                stopCamera();
+
+                videoStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" }
+                });
+
+                document.getElementById("camera").srcObject = videoStream;
+
+                setStatus(
+                    "attendance-status",
+                    "Camera started. Position your face and submit.",
+                    true
+                );
+
+            } catch (error) {
+                setStatus(
+                    "attendance-status",
+                    "Camera permission denied or camera unavailable."
+                );
+            }
+        }
+
+        function useCurrentLocation() {
+            if (!navigator.geolocation) {
+                setStatus(
+                    "attendance-status",
+                    "Location needs HTTPS or localhost, or is not supported."
+                );
+                return;
+            }
+
+            setStatus("attendance-status", "Getting location...");
+
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    document.getElementById("latitude").value = position.coords.latitude;
+                    document.getElementById("longitude").value = position.coords.longitude;
+                    setStatus("attendance-status", "Current location added.", true);
+                },
+                error => {
+                    setStatus("attendance-status", "Could not get current location.");
+                },
+                { enableHighAccuracy: true, timeout: 15000 }
+            );
+        }
+
+        async function submitAttendance() {
+            const eventId = document.getElementById("attendance-event-id").value.trim();
+            const latitude = document.getElementById("latitude").value.trim();
+            const longitude = document.getElementById("longitude").value.trim();
+
+            if (!eventId || !latitude || !longitude) {
+                setStatus("attendance-status", "Enter event ID, latitude and longitude.");
+                return;
+            }
+
+            const video = document.getElementById("camera");
+
+            if (!videoStream || video.videoWidth === 0) {
+                setStatus("attendance-status", "Start the camera first.");
+                return;
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob(async faceBlob => {
+                const formData = new FormData();
+                formData.append("event_id", eventId);
+                formData.append("latitude", latitude);
+                formData.append("longitude", longitude);
+                formData.append("live_face", faceBlob, "live_face.png");
+
+                setStatus("attendance-status", "Verifying face and submitting...");
+
+                try {
+                    const response = await fetch(
+                        `${BASE_URL}/attendance/${currentAction}`,
+                        {
+                            method: "POST",
+                            headers: { "Authorization": `Bearer ${accessToken}` },
+                            body: formData
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        setStatus("attendance-status", result.detail || "Request failed.");
+                        return;
+                    }
+
+                    setStatus(
+                        "attendance-status",
+                        result.message || "Attendance submitted successfully.",
+                        true
+                    );
+
+                } catch (error) {
+                    setStatus("attendance-status", "Upload failed. Check backend connection.");
+                }
+            }, "image/png");
+        }
+
+        async function loadAttendance() {
+            const attendanceList = document.getElementById("attendance-list");
+            attendanceList.innerHTML = "Loading attendance...";
+
+            try {
+                const response = await fetch(`${BASE_URL}/attendance/my`, {
+                    headers: { "Authorization": `Bearer ${accessToken}` }
+                });
+
+                const records = await response.json();
+
+                if (!Array.isArray(records) || records.length === 0) {
+                    attendanceList.innerHTML = "No attendance records.";
+                    return;
+                }
+
+                let table = `
+                    <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                        </tr>
+                `;
+
+                records.forEach(record => {
+                    table += `
+                        <tr>
+                            <td>${escapeHtml(record.event_id)}</td>
+                            <td>${escapeHtml(record.checkin_time)}</td>
+                            <td>${escapeHtml(record.checkout_time)}</td>
+                            <td>${escapeHtml(record.status)}</td>
+                        </tr>
+                    `;
+                });
+
+                table += "</table></div>";
+                attendanceList.innerHTML = table;
+
+            } catch (error) {
+                attendanceList.innerHTML = "Could not load attendance.";
+            }
+        }
+
+        function stopCamera() {
+            if (videoStream) {
+                videoStream.getTracks().forEach(track => track.stop());
+                videoStream = null;
+            }
+
+            document.getElementById("camera").srcObject = null;
+        }
+
+        function logout() {
+            accessToken = "";
+            userRole = "";
+            stopCamera();
+
+            document.getElementById("user-info").textContent = "Welcome";
+            document.getElementById("login-email").value = "";
+            document.getElementById("login-password").value = "";
+
+            setStatus("login-status", "Logged out.");
+            showSection("login-section");
+        }
+    </script>
+</body>
+</html>
